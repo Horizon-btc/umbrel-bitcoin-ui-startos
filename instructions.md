@@ -9,7 +9,7 @@ This is a **front end only**. It does not run a Bitcoin node itself; it connects
 StartOS handles the wiring for you:
 
 - It marks your Bitcoin node as a required dependency and won't let the UI run without one.
-- It automatically enables **ZMQ** on that node — the UI needs it for live block and transaction updates. You may see your Bitcoin node restart once when this setting is applied.
+- If StartOS prompts you to enable **ZMQ** on your node, follow the prompt before starting the UI. The UI uses ZMQ for live block and transaction updates. Your node may restart when you apply the setting.
 - It connects over the local network using the node's RPC cookie — there's no password to copy and nothing to configure.
 
 ## Using it

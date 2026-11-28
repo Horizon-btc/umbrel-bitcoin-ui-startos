@@ -46,7 +46,7 @@ The daemon runs with these environment variables set, wiring it to the StartOS-m
 | ------------------------ | -------------------- | -------------------------------------------- |
 | `BITCOIND_EXTERNAL_MODE` | `true`               | Connect to an external node, don't spawn one |
 | `BITCOIND_IP`            | `bitcoind.startos`   | LAN hostname of the node dependency          |
-| `RPC_COOKIE`             | `/mnt/knots/.cookie` | RPC cookie read from the node's volume       |
+| `RPC_COOKIE`             | `/mnt/knots/.cookie` | RPC cookie read from the node's volume on each request |
 | `ZMQ_HASHBLOCK_PORT`     | `28332`              | ZMQ block notifications                      |
 | `ZMQ_HASHTX_PORT`        | `28333`              | ZMQ transaction notifications                |
 
@@ -63,7 +63,7 @@ The daemon runs with these environment variables set, wiring it to the StartOS-m
 
 ## Installation and First-Run Flow
 
-No setup wizard. On install, StartOS enforces the `bitcoind` dependency and applies the ZMQ requirement to it (see [Dependencies](#dependencies)). Once the node is running and reachable, the UI starts serving.
+No setup wizard. StartOS lists Bitcoin as a required dependency. If ZMQ is disabled, complete the configuration prompt before starting the UI. Once the node is running and reachable, the UI starts serving.
 
 ---
 
@@ -118,7 +118,7 @@ None.
 | ---------- | --------------------------------------------------------------- |
 | `bitcoind` | Running and healthy. Provided by Bitcoin Knots or Bitcoin Core. |
 
-On install/update the package creates a **critical** task on the node to enable **ZMQ** (`zmqEnabled: true`) — the UI needs ZMQ (ports 28332/28333) for live block and transaction updates. It also reads the node's RPC cookie at `/mnt/knots/.cookie`.
+During initialization the package registers a **critical** task on the node that prompts the user to enable **ZMQ** (`zmqEnabled: true`) when it is disabled. The UI needs ZMQ (ports 28332/28333) for live block and transaction updates. It also reads the node's RPC cookie at `/mnt/knots/.cookie`.
 
 ---
 

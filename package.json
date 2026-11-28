@@ -6,8 +6,8 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "@start9labs/start-sdk": "1.5.3",
-    "bitcoin-knots-startos": "github:Start9Labs/bitcoin-knots-startos#29.x"
+    "@start9labs/start-sdk": "4.1.0",
+    "bitcoin-knots-startos": "github:horizon-btc/knots-startos#master"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
